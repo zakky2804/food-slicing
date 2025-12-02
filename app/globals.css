@@ -1,26 +1,133 @@
 @import "tailwindcss";
+@plugin "tailwindcss-motion";
+@plugin "tailwindcss-intersect";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base */
+  --background: #f3f1ea; /* putih abu warm */
+  --foreground: #1a1a1a; /* hitam lembut */
+
+  /* Card Surfaces */
+  --card: #faf9f7; /* abu-putih sedikit lebih terang */
+  --card-hover: #efece2; /* lebih gelap subtle */
+  --card-foreground: #1a1a1a;
+  --card-border: #dad4c4; /* beige soft */
+
+  /* Brand Colors */
+  --primary: #f1b914; /* Minion Yellow */
+  --primary-hover: #d9a306; /* lebih deep dan rich */
+  --primary-foreground: #fdfae9;
+
+  /* Secondary */
+  --secondary: #2a2a2a; /* charcoal elegan */
+  --secondary-hover: #1f1f1f;
+  --secondary-foreground: #ffffff;
+
+  /* Neutrals & Accents */
+  --muted: #e6e1d4; /* beige abu */
+  --muted-foreground: #6a6559; /* coklat-abu kalem */
+
+  --accent: #d18c0d; /* golden warm */
+  --accent-foreground: #1a1a1a;
+
+  /* Border, Inputs, Effects */
+  --border: #dad4c4; /* beige soft */
+  --input: #ebe8df; /* white-gray offset */
+  --ring: #f1b914;
+
+  /* States */
+  --hover: #ede6d2;
+  --active: #d9a306;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  /* --color-destructive: var(--destructive); */
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+
+  /* --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover); */
+
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-card-border: var(--card-border);
+
+  --font-Poppins: var(--font-poppins);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  nav,
+  label,
+  th,
+  aside {
+    @apply font-Poppins;
+  }
+
+  h1 {
+    @apply text-3xl;
+  }
+
+  h2 {
+    @apply text-3xl;
+  }
+
+  h3 {
+    @apply text-3xl;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  aside ul li,
+  nav ul li {
+    @apply cursor-pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .slider {
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+  }
+
+  .slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .slider div {
+    scroll-snap-align: center;
+  }
+
+  .slider {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
